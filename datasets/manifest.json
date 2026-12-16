@@ -1,0 +1,22 @@
+[
+  {
+    "file": "raw/postings.csv",
+    "bytes": 516843769,
+    "sha256": "de33f27c8d1b226014e0cede003404e9b0acb66db718671fda9b3e3538eca6ea"
+  },
+  {
+    "file": "processed/corpus_processed.csv.gz",
+    "bytes": 142309088,
+    "sha256": "7588eb302f60beb5eeceae44340bd2f617979e63b143ba194506ef2d4e8d77ae"
+  },
+  {
+    "file": "splits/split_manifest.csv",
+    "bytes": 4140529,
+    "sha256": "3348d0be649223d68def9cf9e80c233ebc0d73d43410b5b5e816485147613387"
+  },
+  {
+    "file": "splits/dev_sample_ids.csv",
+    "bytes": 72008,
+    "sha256": "3e26edfff215aa8efb41ce8850dff3bd639e9bd54f23247a7e89740983031a50"
+  }
+]

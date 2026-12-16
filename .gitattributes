@@ -3,3 +3,6 @@
 *.csv text eol=lf
 *.pdf binary
 *.png binary
+datasets/raw/*.csv filter=lfs diff=lfs merge=lfs -text
+datasets/processed/*.gz filter=lfs diff=lfs merge=lfs -text
+datasets/** -text

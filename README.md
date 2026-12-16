@@ -11,7 +11,14 @@ LevelCheck analyzes English job descriptions to identify differences between adv
 
 ## Setup
 
-Use Python 3.10.
+Use Python 3.10 and Git LFS.
+
+After cloning, download the dataset files:
+
+~~~powershell
+git lfs install --local
+git lfs pull
+~~~
 
 ~~~powershell
 python -m venv .venv
@@ -26,10 +33,18 @@ The project uses the [LinkedIn Job Postings dataset](https://www.kaggle.com/data
 Prepare the dataset and pretrained embeddings:
 
 ~~~powershell
-.\.venv\Scripts\python.exe prepare.py --raw "path\to\postings.csv" --external
+.\.venv\Scripts\python.exe prepare.py --raw "datasets\raw\postings.csv" --external
 ~~~
 
-Inputs are stored in local/data. Generated features, figures, and analysis outputs are stored in local/results.
+The saved datasets are organized as follows:
+
+- datasets/raw/postings.csv contains the source postings.
+- datasets/processed/corpus_processed.csv.gz contains the cleaned and normalized corpus.
+- datasets/splits contains the train, validation, and test assignments and development IDs.
+
+datasets/manifest.json lists file sizes and SHA-256 checksums.
+
+Pipeline runs write their inputs to local/data and their generated outputs to local/results.
 
 ## Usage
 
