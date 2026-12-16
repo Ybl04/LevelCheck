@@ -1,0 +1,599 @@
+{
+  "provenance": {
+    "python": "3.10",
+    "packages": {
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.6.1",
+      "spacy": "3.8.18",
+      "nltk": "3.10.4",
+      "wordcloud": "1.9.6",
+      "matplotlib": "3.10.3",
+      "numba": "0.65.1",
+      "torch": "2.13.0",
+      "transformers": "5.15.1",
+      "smart_open": "10.0.3",
+      "pillow": "11.2.1"
+    },
+    "spacy_model": "3.8.0",
+    "gensim": "4.4.0",
+    "minilm_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+  },
+  "inputs": {
+    "data/raw/postings.csv": "de33f27c8d1b226014e0cede003404e9b0acb66db718671fda9b3e3538eca6ea",
+    "data/external/glove-wiki-gigaword-50.gz": "5c55f98957aa9fed8d2ac5fb1dcff57af3b23c5a3ee7af3f7945f8d49198eb24"
+  },
+  "minilm": {
+    "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+    "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "week2": {
+    "numbers.tex": "\\newcommand{\\RawRows}{123\\,849}\n\\newcommand{\\RawCols}{31}\n\\newcommand{\\MissLabelPct}{23.7\\%}\n\\newcommand{\\MissDescPct}{0.0\\%}\n\\newcommand{\\MissTitlePct}{0.0\\%}\n\\newcommand{\\MissSkillsPct}{98.0\\%}\n\\newcommand{\\NCompanies}{24\\,428}\n\\newcommand{\\TopTenShare}{5.0\\%}\n\\newcommand{\\NTitles}{72\\,521}\n\\newcommand{\\NLocations}{8\\,526}\n\\newcommand{\\DateFrom}{March 2024}\n\\newcommand{\\DateTo}{April 2024}\n\\newcommand{\\RowsDesc}{123\\,842}\n\\newcommand{\\RowsLabel}{94\\,440}\n\\newcommand{\\RowsDedup}{80\\,506}\n\\newcommand{\\DupDescRows}{13\\,934}\n\\newcommand{\\DupDescPct}{14.8\\%}\n\\newcommand{\\ConflictGroups}{170}\n\\newcommand{\\NonEnN}{361}\n\\newcommand{\\NonEnPct}{0.4\\%}\n\\newcommand{\\RowsEnglish}{80\\,145}\n\\newcommand{\\FinalRows}{80\\,145}\n\\newcommand{\\ImbalanceRatio}{8.1}\n\\newcommand{\\ImbalanceWord}{moderately imbalanced}\n\\newcommand{\\MajorityClass}{Mid-Senior}\n\\newcommand{\\MinorityClass}{Director+}\n\\newcommand{\\ClassMinN}{4\\,415}\n\\newcommand{\\MedWords}{495}\n\\newcommand{\\MeanWords}{540}\n\\newcommand{\\PFiveWords}{137}\n\\newcommand{\\PNinetyFiveWords}{1\\,089}\n\\newcommand{\\MaxWords}{3\\,400}\n\\newcommand{\\ShortDescN}{566}\n\\newcommand{\\ShortDescPct}{0.7\\%}\n\\newcommand{\\TotalTokens}{44\\,408\\,078}\n\\newcommand{\\VocabSize}{265\\,449}\n\\newcommand{\\HapaxPct}{54.5\\%}\n\\newcommand{\\ExplicitYearsPct}{60.5\\%}\n\\newcommand{\\EntryN}{31\\,209}\n\\newcommand{\\EntryExplicitPct}{47.6\\%}\n\\newcommand{\\EntryGeTwoPct}{31.0\\%}\n\\newcommand{\\EntryGeThreePct}{20.2\\%}\n\\newcommand{\\EntryGeFivePct}{10.0\\%}\n\\newcommand{\\PremiseVerdict}{a substantial share}\n\\newcommand{\\EntrySeniorTitlePct}{2.3\\%}\n\\newcommand{\\SeniorJuniorTitlePct}{0.3\\%}\n",
+    "tables/columns.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Columns read from postings.csv.}\n\\label{tab:columns}\n\\begin{tabular}{llp{5.6cm}r}\n\\toprule\nColumn & Role & Description & Missing \\\\\n\\midrule\n\\texttt{job\\_id} & Metadata & LinkedIn job identifier (unique key) & 0.0\\% \\\\\n\\texttt{company\\_name} & Metadata & Employer name & 1.4\\% \\\\\n\\texttt{title} & Text (optional input) & Job title & 0.0\\% \\\\\n\\texttt{description} & Text (main input) & Full free-text job description & 0.0\\% \\\\\n\\texttt{formatted\\_experience\\_level} & Label & Advertised seniority level (6 values) & 23.7\\% \\\\\n\\texttt{listed\\_time} & Metadata & Listing timestamp (epoch, ms) & 0.0\\% \\\\\n\\texttt{location} & Metadata & Job location as free text & 0.0\\% \\\\\n\\texttt{skills\\_desc} & Text (not used) & Optional skills field & 98.0\\% \\\\\n\\texttt{work\\_type} & Metadata & Contract type code & 0.0\\% \\\\\n\\texttt{formatted\\_work\\_type} & Metadata & Contract type (full-time, part-time...) & 0.0\\% \\\\\n\\texttt{max\\_salary} & Metadata & Maximum advertised salary & 75.9\\% \\\\\n\\texttt{med\\_salary} & Metadata & Median advertised salary & 94.9\\% \\\\\n\\texttt{min\\_salary} & Metadata & Minimum advertised salary & 75.9\\% \\\\\n\\texttt{views} & Metadata & Number of views of the posting & 1.4\\% \\\\\n\\texttt{applies} & Metadata & Number of applications & 81.2\\% \\\\\n\\texttt{remote\\_allowed} & Metadata & Remote work flag & 87.7\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/examples.tex": "\\begin{itemize}\n\\item \\textbf{Entry level} -- ``Hold a Bachelors degree (or equivalent related experience)Showcase 5+ years of experience in a professional technical support role or equivalent experience, working with relevant technologies''\n\\item \\textbf{Entry level} -- ``or five years of relevant work experience in sales''\n\\item \\textbf{Entry level} -- ``The ideal candidate will have a Bachelor of Science in Electrical Engineering (BSEE) and a solid background of 5-10 years of experience in controls engineering, with expertise in Allen Bradley PLC, HMI, Drives, and Netwo''\n\\end{itemize}\n",
+    "tables/funnel.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{From the raw file to the usable corpus (each step filters the previous one).}\n\\label{tab:funnel}\n\\begin{tabular}{lrr}\n\\toprule\nStep & Postings & Kept (\\%) \\\\\n\\midrule\nRaw postings in postings.csv & 123\\,849 & 100.0\\% \\\\\nWith a non-empty description & 123\\,842 & 100.0\\% \\\\\nWith a seniority label & 94\\,440 & 76.3\\% \\\\\nAfter removing exact duplicate descriptions & 80\\,506 & 65.0\\% \\\\\nAfter removing non-English-looking texts & 80\\,145 & 64.7\\% \\\\\nFinal corpus (4 ordered classes) & 80\\,145 & 64.7\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/labels4.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Class distribution of the final corpus.}\n\\label{tab:labels4}\n\\begin{tabular}{lrr}\n\\toprule\nClass & Postings & Share \\\\\n\\midrule\nEntry & 31\\,209 & 38.9\\% \\\\\nAssociate & 8\\,685 & 10.8\\% \\\\\nMid-Senior & 35\\,836 & 44.7\\% \\\\\nDirector+ & 4\\,415 & 5.5\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/labels6.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{LinkedIn seniority label: original six levels and their mapping to the four classes.}\n\\label{tab:labels6}\n\\begin{tabular}{llrr}\n\\toprule\nOriginal label & Merged class & Labelled postings & Final corpus \\\\\n\\midrule\nInternship & Entry & 1\\,449 & 1\\,284 \\\\\nEntry level & Entry & 36\\,708 & 29\\,925 \\\\\nAssociate & Associate & 9\\,826 & 8\\,685 \\\\\nMid-Senior level & Mid-Senior & 41\\,489 & 35\\,836 \\\\\nDirector & Director+ & 3\\,746 & 3\\,314 \\\\\nExecutive & Director+ & 1\\,222 & 1\\,101 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/lengths.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Description length in words.}\n\\label{tab:lengths}\n\\begin{tabular}{lrrrrr}\n\\toprule\nClass & Postings & Mean & Median & 5th pct. & 95th pct. \\\\\n\\midrule\nEntry & 31\\,209 & 543 & 504 & 172 & 1\\,051 \\\\\nAssociate & 8\\,685 & 460 & 392 & 112 & 1\\,016 \\\\\nMid-Senior & 35\\,836 & 544 & 500 & 123 & 1\\,112 \\\\\nDirector+ & 4\\,415 & 642 & 605 & 167 & 1\\,247 \\\\\n\\textbf{All} & 80\\,145 & 540 & 495 & 137 & 1\\,089 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/noise.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Residual noise in the final corpus.}\n\\label{tab:noise}\n\\begin{tabular}{lr}\n\\toprule\nPattern & Descriptions containing it \\\\\n\\midrule\nHTML tags & 0.0\\% \\\\\nHTML entities & 0.1\\% \\\\\nMarkdown bold (**) & 3.5\\% \\\\\nURLs & 16.3\\% \\\\\nE-mail addresses & 12.8\\% \\\\\nBullet symbols & 3.9\\% \\\\\nEqual-opportunity boilerplate & 46.7\\% \\\\\nNon-ASCII characters & 72.8\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/quality.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Data quality checks.}\n\\label{tab:quality}\n\\begin{tabular}{lrrl}\n\\toprule\nCheck & Count & Share & Computed on \\\\\n\\midrule\nDuplicate \\texttt{job\\_id} & 0 & 0.0\\% & raw postings \\\\\nMissing description & 7 & 0.0\\% & raw postings \\\\\nMissing seniority label & 29\\,409 & 23.7\\% & raw postings \\\\\nMissing title & 0 & 0.0\\% & raw postings \\\\\nExact duplicate descriptions (extra copies) & 13\\,934 & 14.8\\% & labelled postings \\\\\nIdentical texts with conflicting labels (groups) & 170 & 0.2\\% & distinct texts \\\\\nNon-English-looking descriptions & 361 & 0.4\\% & deduplicated postings \\\\\nVery short descriptions ($<$50 words) & 566 & 0.7\\% & final corpus \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/topwords.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{15 most frequent content words (stop-words removed for this table only).}\n\\label{tab:topwords}\n\\begin{tabular}{lr}\n\\toprule\nWord & Frequency \\\\\n\\midrule\nexperience & 254\\,068 \\\\\nwork & 230\\,013 \\\\\nteam & 165\\,989 \\\\\nskills & 130\\,631 \\\\\njob & 122\\,731 \\\\\nincluding & 120\\,739 \\\\\nmanagement & 115\\,997 \\\\\nability & 115\\,055 \\\\\nrequired & 113\\,481 \\\\\nbusiness & 111\\,074 \\\\\ncompany & 106\\,332 \\\\\ntime & 101\\,851 \\\\\nposition & 101\\,772 \\\\\nsupport & 99\\,345 \\\\\ncustomer & 91\\,721 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/years.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Regex preview of the experience requirement (share of each class; median over postings with an explicit requirement).}\n\\label{tab:years}\n\\begin{tabular}{lrrrrrr}\n\\toprule\nClass & Postings & Explicit req. & Median yrs & $\\geq$2 yrs & $\\geq$3 yrs & $\\geq$5 yrs \\\\\n\\midrule\nEntry & 31\\,209 & 47.6\\% & 2 & 31.0\\% & 20.2\\% & 10.0\\% \\\\\nAssociate & 8\\,685 & 63.6\\% & 3 & 52.5\\% & 37.0\\% & 16.8\\% \\\\\nMid-Senior & 35\\,836 & 69.0\\% & 5 & 61.4\\% & 52.8\\% & 36.5\\% \\\\\nDirector+ & 4\\,415 & 76.2\\% & 8 & 74.9\\% & 71.4\\% & 64.1\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"
+  },
+  "week3": {
+    "numbers_w3a.tex": "\\newcommand{\\ConflictRows}{1\\,091}\n\\newcommand{\\ConflictGroupsW}{170}\n\\newcommand{\\ChgUnicode}{72.8\\%}\n\\newcommand{\\ChgMarkup}{9.2\\%}\n\\newcommand{\\ChgContacts}{27.1\\%}\n\\newcommand{\\ChgNumwords}{14.6\\%}\n\\newcommand{\\ChgBoilerplate}{58.7\\%}\n\\newcommand{\\ChgSymbols}{19.9\\%}\n\\newcommand{\\ChgSpaces}{89.5\\%}\n\\newcommand{\\WordsRemovedPct}{5.1\\%}\n\\newcommand{\\EeoPct}{54.5\\%}\n\\newcommand{\\EeoMinPct}{40.5\\%}\n\\newcommand{\\EeoMaxPct}{63.5\\%}\n\\newcommand{\\MinWords}{30}\n\\newcommand{\\ShortDropN}{343}\n\\newcommand{\\ShortYearsPct}{2.6\\%}\n\\newcommand{\\AllYearsPct}{60.2\\%}\n\\newcommand{\\CorpusN}{79\\,633}\n\\newcommand{\\ExpSentTokens}{2\\,541\\,493}\n\\newcommand{\\ExpSentStopPct}{32.1\\%}\n\\newcommand{\\ProtectedOfRemovedPct}{14.9\\%}\n\\newcommand{\\NProtected}{43}\n\\newcommand{\\NDefaultStop}{318}\n\\newcommand{\\DevN}{6\\,000}\n\\newcommand{\\NoiseFloor}{1.0}\n\\newcommand{\\DeltaDigits}{-0.5}\n\\newcommand{\\DeltaAllNum}{-0.0}\n\\newcommand{\\DeltaDefStop}{+0.1}\n\\newcommand{\\DeltaNoStop}{-0.3}\n\\newcommand{\\DeltaStem}{-0.8}\n\\newcommand{\\DeltaLower}{-0.3}\n\\newcommand{\\DeltaBoiler}{-0.2}\n\\newcommand{\\DeltaNoClean}{-0.3}\n\\newcommand{\\DeltaTextbook}{-1.1}\n\\newcommand{\\ChosenF}{0.629}\n\\newcommand{\\VocabChosen}{53\\,117}\n\\newcommand{\\VocabStem}{45\\,914}\n\\newcommand{\\VocabLower}{57\\,125}\n\\newcommand{\\VocabRaw}{53\\,348}\n\\newcommand{\\TokensMedian}{318}\n\\newcommand{\\VocabRawFull}{285\\,045}\n\\newcommand{\\VocabCleanFull}{278\\,484}\n\\newcommand{\\VocabFinalFull}{245\\,021}\n\\newcommand{\\VocabReductionPct}{14.0\\%}\n",
+    "numbers_w3b.tex": "\\newcommand{\\AnalysisN}{79\\,633}\n\\newcommand{\\ClassCounts}{Entry: 31\\,020, Associate: 8\\,661, Mid-Senior: 35\\,554, Director+: 4\\,398}\n\\newcommand{\\CoverFifty}{304}\n\\newcommand{\\CoverEighty}{1\\,381}\n\\newcommand{\\CoverNinety}{3\\,119}\n\\newcommand{\\HapaxFinalPct}{55.1\\%}\n\\newcommand{\\VocabAllFourPct}{18.7\\%}\n\\newcommand{\\LongDocPct}{63.3\\%}\n\\newcommand{\\ReqBeyondTwoFiftySix}{56.1\\%}\n\\newcommand{\\ReqBeyondLimit}{30.6\\%}\n\\newcommand{\\LimitWords}{380}\n\\newcommand{\\MedianOffset}{283}\n\\newcommand{\\NgramDocs}{12\\,000}\n\\newcommand{\\YoeDfPct}{19.9\\%}\n\\newcommand{\\OwnEntry}{18.9\\%}\n\\newcommand{\\OwnDirector}{22.4\\%}\n\\newcommand{\\ExpFound}{3\\,956}\n\\newcommand{\\ExpNerNonePct}{10.0\\%}\n\\newcommand{\\ExpNerDatePct}{86.3\\%}\n\\newcommand{\\DegFound}{3\\,042}\n\\newcommand{\\DegNerNonePct}{62.5\\%}\n\\newcommand{\\DegNerOrgPct}{31.9\\%}\n\\newcommand{\\SpacyN}{4\\,000}\n\\newcommand{\\BachEntry}{16.4\\%}\n\\newcommand{\\MasterPlusDirector}{28.7\\%}\n\\newcommand{\\EntryExplicitW}{47.5\\%}\n\\newcommand{\\EntryGeThreeW}{20.0\\%}\n\\newcommand{\\EntryGeFiveW}{10.1\\%}\n",
+    "tables/ablation.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Ablation on the development sample (4-fold cross-validation, TF-IDF + logistic regression). $\\Delta$ F1 is the change in macro-F1 points relative to the chosen pipeline.}\n\\label{tab:ablation}\n\\begin{tabular}{p{4.3cm}rrrrrp{2.6cm}}\n\\toprule\nVariant & Vocab. & Tok./doc & F1 & QWK & $\\Delta$ F1 & Reading \\\\\n\\midrule\nChosen pipeline & 53\\,117 & 359 & 0.629 & 0.668 & +0.0 & reference \\\\\nDigits and ``+'' removed (textbook) & 53\\,007 & 355 & 0.624 & 0.662 & -0.5 & no measurable effect \\\\\nAll numbers kept (salaries, dates, ...) & 54\\,816 & 360 & 0.629 & 0.666 & -0.0 & no measurable effect \\\\\nDefault stop list instead of ours & 53\\,087 & 344 & 0.631 & 0.668 & +0.1 & no measurable effect \\\\\nNo stop-word removal & 53\\,307 & 539 & 0.627 & 0.666 & -0.3 & no measurable effect \\\\\nStemming instead of lemmatization & 45\\,914 & 359 & 0.621 & 0.661 & -0.8 & no measurable effect \\\\\nLower-casing only (no lemmas) & 57\\,125 & 359 & 0.627 & 0.666 & -0.3 & no measurable effect \\\\\nBoilerplate sentences kept & 53\\,430 & 378 & 0.627 & 0.665 & -0.2 & no measurable effect \\\\\nNo cleaning at all (raw text) & 53\\,348 & 377 & 0.626 & 0.665 & -0.3 & no measurable effect \\\\\nTextbook recipe (all four reversed) & 45\\,967 & 357 & 0.618 & 0.657 & -1.1 & worse: decision supported \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/cleaning_steps.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Effect of each cleaning rule on the 79\\,976 documents.}\n\\label{tab:cleaning}\n\\begin{tabular}{lrr}\n\\toprule\nRule (in order of application) & Documents changed & Characters removed \\\\\n\\midrule\nUnicode, HTML entities, bullets, non-ASCII & 72.8\\% & 0.0\\% \\\\\nHTML tags and markdown & 9.2\\% & 0.0\\% \\\\\nURLs, e-mails, phone numbers & 27.1\\% & 0.4\\% \\\\\nSpelled-out numbers before 'years' & 14.6\\% & 0.0\\% \\\\\nEqual-opportunity boilerplate & 58.7\\% & 5.1\\% \\\\\nSpecial symbols, repeated punctuation & 19.9\\% & 0.0\\% \\\\\nWhitespace and blank lines & 89.5\\% & 0.5\\% \\\\\n\\textbf{All rules} &  & 6.0\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/degree_by_class.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Highest degree level mentioned (custom matcher, sample).}\n\\label{tab:degree}\n\\begin{tabular}{lrrrrrr}\n\\toprule\nClass & None & High school & Associate & Bachelor & Master & Doctorate \\\\\n\\midrule\nEntry & 49.7\\% & 26.3\\% & 2.2\\% & 16.4\\% & 4.0\\% & 1.4\\% \\\\\nAssociate & 54.1\\% & 10.1\\% & 1.3\\% & 27.7\\% & 5.4\\% & 1.4\\% \\\\\nMid-Senior & 49.1\\% & 8.0\\% & 2.0\\% & 29.4\\% & 8.6\\% & 2.9\\% \\\\\nDirector+ & 40.6\\% & 1.7\\% & 0.3\\% & 28.7\\% & 23.8\\% & 4.9\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/distinct_words.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Ten most distinctive words per class (log-odds z-score against the other classes).}\n\\label{tab:distinct}\n\\begin{tabular}{llll}\n\\toprule\nEntry & Associate & Mid-Senior & Director+ \\\\\n\\midrule\nequipment & fargo & project & director \\\\\npatient & wells & manager & strategy \\\\\nperform & client & business & strategic \\\\\ntechnician & volunteer & management & leadership \\\\\nclean & firm & manage & business \\\\\nschool & account & design & marketing \\\\\ndiploma & attorney & nurse & lead \\\\\nduty & uncommon & cloud & oversee \\\\\nlift & lo & rn & executive \\\\\nrepair & financial & experience & management \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/funnel_w3.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Corpus construction: Week 2 filters plus removal of conflicting duplicates.}\n\\label{tab:funnelw}\n\\begin{tabular}{lrr}\n\\toprule\nStep & Postings & Kept (\\%) \\\\\n\\midrule\nRaw postings & 123\\,849 & 100.0\\% \\\\\nNon-empty description & 123\\,842 & 100.0\\% \\\\\nWith a seniority label & 94\\,440 & 76.3\\% \\\\\nConflicting-label texts removed & 93\\,349 & 75.4\\% \\\\\nExact duplicates removed & 80\\,336 & 64.9\\% \\\\\nEnglish-looking texts & 79\\,976 & 64.6\\% \\\\\nMapped to 4 classes & 79\\,976 & 64.6\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/junior_cues.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Junior-level cues: share of documents containing them.}\n\\label{tab:junior}\n\\begin{tabular}{lrrrr}\n\\toprule\nCue & Entry & Associate & Mid-Senior & Director+ \\\\\n\\midrule\nassist / support & 79.8\\% & 76.3\\% & 76.8\\% & 77.7\\% \\\\\nlearn / training & 60.2\\% & 49.4\\% & 54.8\\% & 53.9\\% \\\\\nentry-level / graduate & 11.2\\% & 4.0\\% & 5.9\\% & 4.2\\% \\\\\nintern / internship & 4.0\\% & 1.2\\% & 1.2\\% & 0.9\\% \\\\\nunder guidance / supervision & 6.5\\% & 2.2\\% & 2.6\\% & 1.6\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/leadership_cues.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Leadership and ownership cues: share of documents containing them.}\n\\label{tab:lead}\n\\begin{tabular}{lrrrr}\n\\toprule\nCue & Entry & Associate & Mid-Senior & Director+ \\\\\n\\midrule\nlead / leading / led & 32.5\\% & 36.2\\% & 48.7\\% & 72.6\\% \\\\\nmanage / management & 60.1\\% & 73.6\\% & 77.7\\% & 90.9\\% \\\\\nmentor / coach & 10.7\\% & 11.4\\% & 21.9\\% & 35.9\\% \\\\\nown / ownership & 18.9\\% & 16.6\\% & 20.4\\% & 22.4\\% \\\\\nstrategy / strategic & 14.4\\% & 25.5\\% & 32.9\\% & 69.7\\% \\\\\nstakeholders & 6.6\\% & 13.4\\% & 18.7\\% & 32.2\\% \\\\\ndirect reports & 0.6\\% & 0.7\\% & 2.4\\% & 6.7\\% \\\\\ncross-functional & 4.1\\% & 8.7\\% & 12.3\\% & 21.7\\% \\\\\nbudget & 5.2\\% & 8.4\\% & 13.5\\% & 30.2\\% \\\\\nroadmap & 0.8\\% & 1.3\\% & 3.5\\% & 7.5\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/lengths_w3.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Median document length at each stage (words or tokens) and total reduction from raw words to final tokens.}\n\\label{tab:lengthsw}\n\\begin{tabular}{lrrrr}\n\\toprule\nClass & Raw words & Cleaned words & Final tokens & Reduction \\\\\n\\midrule\nEntry & 505 & 471 & 315 & 37.1\\% \\\\\nAssociate & 392 & 379 & 261 & 35.5\\% \\\\\nMid-Senior & 502 & 478 & 327 & 35.6\\% \\\\\nDirector+ & 606 & 581 & 394 & 35.1\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/modals.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Modal verbs per 1,000 tokens.}\n\\label{tab:modals}\n\\begin{tabular}{lrrrr}\n\\toprule\nModal verb & Entry & Associate & Mid-Senior & Director+ \\\\\n\\midrule\nmust & 2.2 & 1.5 & 1.4 & 1.0 \\\\\nshould & 0.3 & 0.3 & 0.3 & 0.2 \\\\\nwill & 3.8 & 4.2 & 4.2 & 4.5 \\\\\ncan & 1.1 & 1.0 & 1.0 & 0.9 \\\\\nmay & 1.8 & 1.5 & 1.5 & 1.0 \\\\\nwould & 0.2 & 0.2 & 0.2 & 0.2 \\\\\ncould & 0.1 & 0.1 & 0.1 & 0.1 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/ner_coverage.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Label given by the built-in NER to the spans that our own rules find.}\n\\label{tab:nercov}\n\\begin{tabular}{p{3.6cm}rrrrrrr}\n\\toprule\nFound by our rules & Found & None & DATE & CARD. & ORG & PERS. & Other \\\\\n\\midrule\nExperience expressions (regex) & 3\\,956 & 10.0\\% & 86.3\\% & 1.5\\% & 0.9\\% & 0.6\\% & 0.6\\% \\\\\nDegree mentions (custom matcher) & 3\\,042 & 62.5\\% & 0.0\\% & 0.0\\% & 31.9\\% & 1.0\\% & 4.6\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/ner_labels.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Entity labels predicted by the built-in spaCy model on the sample.}\n\\label{tab:ner}\n\\begin{tabular}{lrrl}\n\\toprule\nLabel & Entities & Share & Typically \\\\\n\\midrule\nORG & 51\\,864 & 47.8\\% & employers; also degrees ('Bachelor') \\\\\nDATE & 14\\,123 & 13.0\\% & durations such as '5 years' \\\\\nGPE & 10\\,423 & 9.6\\% & cities and countries \\\\\nPERSON & 9\\,149 & 8.4\\% & names; also job nouns \\\\\nCARDINAL & 7\\,841 & 7.2\\% & bare numbers \\\\\nMONEY & 2\\,789 & 2.6\\% & salaries \\\\\nPRODUCT & 1\\,984 & 1.8\\% & software and tools \\\\\nNORP & 1\\,674 & 1.5\\% & nationalities, groups \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/ngrams.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Most frequent bigrams and trigrams (share of the sampled documents containing them; stop-words kept).}\n\\label{tab:ngrams}\n\\begin{tabular}{lrlr}\n\\toprule\nBigram & Docs & Trigram & Docs \\\\\n\\midrule\nability to & 57.4\\% & bachelor s degree & 28.1\\% \\\\\nyears of & 49.1\\% & the ability to & 23.9\\% \\\\\nexperience in & 44.7\\% & s degree in & 21.0\\% \\\\\nto work & 43.7\\% & years of experience & 19.9\\% \\\\\nand or & 36.7\\% & + years of & 17.8\\% \\\\\nresponsible for & 35.8\\% & be able to & 16.8\\% \\\\\ns degree & 35.8\\% & ability to work & 16.0\\% \\\\\nto ensure & 35.5\\% & not limited to & 15.8\\% \\\\\nthis position & 33.9\\% & paid time off & 14.5\\% \\\\\n401 k & 31.3\\% & for this position & 13.4\\% \\\\\nknowledge of & 31.2\\% & a variety of & 13.2\\% \\\\\nbachelor s & 29.8\\% & be responsible for & 13.2\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/position.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Position of the most demanding experience requirement (words from the start of the cleaned text).}\n\\label{tab:position}\n\\begin{tabular}{lrrrrr}\n\\toprule\nClass & Docs $>$ 380 words & With requirement & Req. after 128 w. & after 256 w. & after 380 w. \\\\\n\\midrule\nEntry & 65.6\\% & 14\\,720 & 84.0\\% & 55.8\\% & 28.4\\% \\\\\nAssociate & 49.7\\% & 5\\,474 & 76.8\\% & 47.8\\% & 23.2\\% \\\\\nMid-Senior & 63.4\\% & 24\\,580 & 81.3\\% & 56.2\\% & 31.4\\% \\\\\nDirector+ & 73.2\\% & 3\\,349 & 89.4\\% & 69.6\\% & 46.1\\% \\\\\n\\textbf{All} & 63.3\\% & 48\\,123 & 82.2\\% & 56.1\\% & 30.6\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/pos_by_class.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Part-of-speech distribution (share of tokens, universal POS tags; spaCy en\\_core\\_web\\_sm).}\n\\label{tab:pos}\n\\begin{tabular}{lrrrr}\n\\toprule\nPOS tag & Entry & Associate & Mid-Senior & Director+ \\\\\n\\midrule\nNOUN & 30.4\\% & 31.6\\% & 31.2\\% & 31.9\\% \\\\\nVERB & 11.9\\% & 11.9\\% & 11.6\\% & 11.7\\% \\\\\nADP & 10.8\\% & 11.0\\% & 11.1\\% & 10.9\\% \\\\\nPROPN & 11.0\\% & 10.3\\% & 11.1\\% & 9.8\\% \\\\\nADJ & 8.9\\% & 9.1\\% & 9.0\\% & 9.6\\% \\\\\nCCONJ & 6.7\\% & 7.0\\% & 6.9\\% & 7.3\\% \\\\\nDET & 6.2\\% & 6.0\\% & 6.0\\% & 6.4\\% \\\\\nPRON & 3.7\\% & 3.2\\% & 3.3\\% & 3.0\\% \\\\\nAUX & 3.5\\% & 3.2\\% & 3.2\\% & 2.9\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/protected_phrases.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Share of documents of each class containing phrases built from words a default stop list deletes.}\n\\label{tab:phrases}\n\\begin{tabular}{lrrrr}\n\\toprule\nPhrase using protected words & Entry & Associate & Mid-Senior & Director+ \\\\\n\\midrule\nNegated experience (no / not / without) & 4.9\\% & 2.9\\% & 3.0\\% & 2.6\\% \\\\\n``at least'' / ``minimum'' + years & 15.4\\% & 15.0\\% & 20.2\\% & 26.5\\% \\\\\n``more than'' / ``over'' + years & 4.2\\% & 2.9\\% & 3.9\\% & 4.1\\% \\\\\n``or equivalent / related / relevant'' & 26.9\\% & 29.0\\% & 28.6\\% & 31.7\\% \\\\\nHard requirement (must / required) & 75.9\\% & 65.2\\% & 69.3\\% & 65.3\\% \\\\\nSoft requirement (preferred / a plus) & 49.1\\% & 47.2\\% & 50.5\\% & 54.3\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/protected_words.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Words deleted by the default stop list inside experience sentences, with their role.}\n\\label{tab:protected}\n\\begin{tabular}{lrrl}\n\\toprule\nWord & Occurrences & Share & Typical phrase \\\\\n\\midrule\nor & 64\\,547 & 2.5\\% & degree or equivalent experience \\\\\nat & 11\\,313 & 0.4\\% & at least 3 years \\\\\nleast & 7\\,973 & 0.3\\% & at least 3 years \\\\\nmust & 6\\,064 & 0.2\\% & must have 5 years \\\\\nmore & 4\\,869 & 0.2\\% & more than 5 years \\\\\nup & 2\\,889 & 0.1\\% & up to 2 years \\\\\nnot & 2\\,853 & 0.1\\% & experience not required \\\\\none & 2\\,837 & 0.1\\% & spelled-out number, e.g. 'five years' \\\\\nmay & 2\\,419 & 0.1\\% & may be required \\\\\nfull & 1\\,958 & 0.1\\% & full ownership of \\\\\nthan & 1\\,471 & 0.1\\% & more than 5 years \\\\\nover & 1\\,451 & 0.1\\% & over 10 years \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/top_words.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Most frequent normalized words and their rate per 10,000 tokens in each class.}\n\\label{tab:topwords}\n\\begin{tabular}{lrrrrr}\n\\toprule\nWord (lemma) & Frequency & Entry /10k & Associate /10k & Mid-Senior /10k & Director+ /10k \\\\\n\\midrule\nor & 312\\,604 & 122 & 109 & 110 & 92 \\\\\nwork & 296\\,987 & 116 & 109 & 103 & 87 \\\\\nexperience & 262\\,596 & 81 & 101 & 105 & 98 \\\\\nteam & 201\\,827 & 60 & 72 & 81 & 99 \\\\\ninclude & 175\\,326 & 63 & 65 & 63 & 68 \\\\\ncustomer & 148\\,053 & 60 & 61 & 49 & 38 \\\\\nat & 143\\,830 & 56 & 48 & 50 & 48 \\\\\nservice & 139\\,148 & 58 & 49 & 46 & 41 \\\\\nprovide & 134\\,344 & 51 & 45 & 48 & 44 \\\\\nrequire & 126\\,336 & 53 & 41 & 42 & 34 \\\\\nsupport & 123\\,389 & 41 & 53 & 47 & 43 \\\\\nability & 123\\,129 & 47 & 46 & 42 & 46 \\\\\njob & 120\\,737 & 51 & 37 & 41 & 30 \\\\\nskill & 117\\,838 & 40 & 47 & 44 & 43 \\\\\nyear & 117\\,181 & 36 & 46 & 47 & 45 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/verbs.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Most distinctive verbs per class (lemmas, log-odds z-score).}\n\\label{tab:verbs}\n\\begin{tabular}{llll}\n\\toprule\nEntry & Associate & Mid-Senior & Director+ \\\\\n\\midrule\nperform & prepare & supervise & lead \\\\\nlift & update & state & drive \\\\\npull & resolve & evidence & develop \\\\\nobtain & process & design & oversee \\\\\nfollow & request & consider & manage \\\\\nwalk & send & merchandise & align \\\\\nuse & organize & consult & ensure \\\\\nrequire & succeed & cod & prove \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/vocab_overlap.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Vocabulary per class and Jaccard overlap between the class vocabularies (types occurring at least 5 times).}\n\\label{tab:overlap}\n\\begin{tabular}{lrrcccc}\n\\toprule\nClass & Types & Types $\\geq$5 & Entry & Associate & Mid-Senior & Director+ \\\\\n\\midrule\nEntry & 116\\,536 & 29\\,113 & 1.00 & 0.37 & 0.52 & 0.31 \\\\\nAssociate & 60\\,846 & 13\\,095 & 0.37 & 1.00 & 0.35 & 0.52 \\\\\nMid-Senior & 150\\,376 & 31\\,996 & 0.52 & 0.35 & 1.00 & 0.30 \\\\\nDirector+ & 42\\,259 & 10\\,313 & 0.31 & 0.52 & 0.30 & 1.00 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/vocab_stages.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Corpus size at each stage of the pipeline.}\n\\label{tab:vocabstages}\n\\begin{tabular}{lrrrr}\n\\toprule\nStage & Tokens & Vocabulary & Hapax & Tokens/doc \\\\\n\\midrule\nRaw descriptions & 45\\,016\\,051 & 285\\,045 & 55.6\\% & 565 \\\\\nAfter cleaning & 42\\,635\\,613 & 278\\,484 & 56.0\\% & 535 \\\\\nAfter normalization (lemmas, our stop list) & 27\\,594\\,669 & 245\\,021 & 55.1\\% & 347 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+    "tables/years_w3.tex": "\\begin{table}[H]\n\\centering\n\\small\n\\caption{Experience requirement per class, extracted from the cleaned text (refines the Week 2 preview).}\n\\label{tab:yearsw}\n\\begin{tabular}{lrrrrrr}\n\\toprule\nClass & Documents & Explicit req. & Median yrs & $\\geq$2 yrs & $\\geq$3 yrs & $\\geq$5 yrs \\\\\n\\midrule\nEntry & 31\\,020 & 47.5\\% & 2 & 30.9\\% & 20.0\\% & 10.1\\% \\\\\nAssociate & 8\\,661 & 63.2\\% & 3 & 51.8\\% & 36.1\\% & 16.3\\% \\\\\nMid-Senior & 35\\,554 & 69.1\\% & 5 & 61.5\\% & 52.7\\% & 36.6\\% \\\\\nDirector+ & 4\\,398 & 76.1\\% & 8 & 74.7\\% & 71.1\\% & 63.7\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"
+  },
+  "week4": {
+    "context_stats.json": {
+      "values": {
+        "checkpoint": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+        "model_type": "bert",
+        "width": 384,
+        "wordpiece_vocab": 30522,
+        "distinct_windows": 66090,
+        "anchors": {
+          "years": 48123,
+          "cue": 25182,
+          "head": 6328
+        },
+        "train_anchors": {
+          "years": 33072,
+          "cue": 18124,
+          "head": 4547
+        },
+        "budget": 48
+      }
+    },
+    "diagnostics.json": {
+      "values": {
+        "bow": {
+          "macro_f1": 0.5733135503164657,
+          "qwk": 0.5831218391225373,
+          "recall": [
+            0.6698903932946486,
+            0.2779060816012317,
+            0.7397337333583349,
+            0.6333333333333333
+          ],
+          "iterations": 156
+        },
+        "tfidf": {
+          "macro_f1": 0.5763848393843247,
+          "qwk": 0.5780580901069311,
+          "recall": [
+            0.6814958091553837,
+            0.21709006928406466,
+            0.7791111944496532,
+            0.5893939393939394
+          ],
+          "iterations": 142
+        },
+        "neighbors": {
+          "n": 128,
+          "median": 0.1241445429623127,
+          "max": 0.8396429419517517,
+          "above90": 0,
+          "above82j": 0
+        },
+        "word2vec": {
+          "macro_f1": 0.45961443890389897,
+          "qwk": 0.4440178785059935,
+          "recall": [
+            0.6213195787663873,
+            0.2409545804464973,
+            0.5638477404837803,
+            0.6136363636363636
+          ],
+          "iterations": 188
+        },
+        "glove": {
+          "macro_f1": 0.4299953686036045,
+          "qwk": 0.41161775311175053,
+          "recall": [
+            0.6200300881151944,
+            0.16705157813702848,
+            0.5415338458653666,
+            0.5636363636363636
+          ],
+          "iterations": 192
+        },
+        "minilm": {
+          "macro_f1": 0.4285773752200506,
+          "qwk": 0.41130544750672504,
+          "recall": [
+            0.6028368794326241,
+            0.2201693610469592,
+            0.5456591036939809,
+            0.4712121212121212
+          ],
+          "iterations": 187
+        },
+        "evidence": {
+          "macro_f1": 0.41037695496961835,
+          "qwk": 0.4042699984013485,
+          "recall": [
+            0.620889748549323,
+            0.061585835257890686,
+            0.6096006000375024,
+            0.5045454545454545
+          ],
+          "iterations": 189
+        },
+        "tfidf_evidence": {
+          "macro_f1": 0.5917004008408815,
+          "qwk": 0.5968064340174932,
+          "recall": [
+            0.6991188480550182,
+            0.25943033102386454,
+            0.7702981436339771,
+            0.6106060606060606
+          ],
+          "iterations": 151
+        },
+        "paired_hybrid_minus_tfidf": [
+          0.009709181339563494,
+          0.021025637379250672
+        ]
+      }
+    },
+    "evidence_features.json": {
+      "values": [
+        "max_years_lower_bound",
+        "years_observed",
+        "hard_cue_near_years",
+        "soft_cue_near_years",
+        "mentions_high_school",
+        "mentions_associate_degree",
+        "mentions_bachelor",
+        "mentions_master",
+        "mentions_doctorate",
+        "count_lead",
+        "count_manage",
+        "count_mentor",
+        "count_own",
+        "count_strategy",
+        "count_stakeholders",
+        "count_direct_reports",
+        "count_cross_functional",
+        "count_budget",
+        "count_roadmap"
+      ]
+    },
+    "evidence_stats.json": {
+      "values": {
+        "training_n": 55743,
+        "counts": [
+          32623,
+          33072,
+          14912,
+          6082,
+          10549,
+          2255,
+          16459,
+          4621,
+          1174,
+          23071,
+          38864,
+          9391,
+          10449,
+          14408,
+          7463,
+          952,
+          4886,
+          5499,
+          1325
+        ],
+        "examples": [
+          [
+            3884440240,
+            "om an accredited institution (MBA preferred) 5+ years' experience in today's E-commerce environment Proficiency i"
+          ],
+          [
+            3884441789,
+            "ata management SW - preferably DOORS Minimum 5 years engineering / R&D experience in a rigorous quality-focused "
+          ],
+          [
+            3884832576,
+            "ons for the QA Clinical Supplies Specialist:\n5+ years of relevant experience is strongly preferred Quality mindse"
+          ],
+          [
+            3885820458,
+            "related degree is preferred.\nQualifications:\n5 years of business, accounting or financial management experience "
+          ],
+          [
+            3885820613,
+            ", RHIA; minimum of two preferred. Minimum of 5 years of coding experience in either inpatient or outpatient codi"
+          ],
+          [
+            3885824917,
+            "mpTIA A+ are a plus\nLooking for someone with 5-10+ years' experience.\nTypically travel to client sites 3 days/week i"
+          ],
+          [
+            3885825982,
+            " and welding trades or equivalent preferred. 5+ years of experience in maintenance in a manufacturing environment"
+          ],
+          [
+            3885841976,
+            "ated field strongly preferred. At a minimum, 5 years of direct office management experience, including at least "
+          ],
+          [
+            3885846209,
+            "on.\nPreferred Qualifications\nMaster's degree.5 years of experience in academic setting, preferably international"
+          ],
+          [
+            3885854286,
+            "tegory-specific experience required At least 5 years 5-7 years of job category-specific experience preferred\nEDU"
+          ],
+          [
+            3885859480,
+            "lyst\nThe Financial Analyst will ideally have 5+ years experienceStrong Excel Skills, SQL a plusPrior experience w"
+          ],
+          [
+            3887493949,
+            "tions for SharePoint are a plus.\nExperience:\n5 years development and administration experience with Microsoft Sh"
+          ],
+          [
+            3887499747,
+            ".\nPreferred Education, Experience And Skills\n5 years' experience in communication and marketing, and familiarity"
+          ],
+          [
+            3887578206,
+            "'s degree or equivalent experienceMinimum of 5 years of program/project management experience preferably with la"
+          ],
+          [
+            3887844176,
+            "ards and procedures\nQualifications Preferred\n5-10 years of relevant experience in CADDProficiency in MicroStationAs"
+          ]
+        ]
+      }
+    },
+    "geometry_stats.json": {
+      "values": {
+        "word2vec": [
+          0.21046310663223267,
+          0.1732134073972702
+        ],
+        "minilm": [
+          0.07130002230405807,
+          0.04795292764902115
+        ]
+      }
+    },
+    "lexical_stats.json": {
+      "values": {
+        "df_sweep": {
+          "1": 2814315,
+          "2": 1191414,
+          "5": 508563,
+          "10": 283178
+        },
+        "n_train": 55743,
+        "unigrams": 35338,
+        "bigrams": 473225,
+        "cue_df": {
+          "5": 13111,
+          "+": 17327,
+          "5 +": 2447,
+          "at least": 6867,
+          "no experience": 340,
+          "year experience": 15449,
+          "direct report": 903,
+          "own": 8186,
+          "or": 49125
+        },
+        "splits": {
+          "validation": {
+            "shape": [
+              11945,
+              508563
+            ],
+            "nnz": 5372102,
+            "empty": 0,
+            "token_hits": 4118700,
+            "tokens": 4226853,
+            "density": 0.0008843279176215328
+          },
+          "train": {
+            "shape": [
+              55743,
+              508563
+            ],
+            "nnz": 26904742,
+            "empty": 0,
+            "token_hits": 18988271,
+            "tokens": 19226899,
+            "density": 0.0009490601394809181
+          },
+          "test": {
+            "shape": [
+              11945,
+              508563
+            ],
+            "nnz": 5269556,
+            "empty": 0,
+            "token_hits": 4039041,
+            "tokens": 4140917,
+            "density": 0.0008674473202984704
+          }
+        }
+      }
+    },
+    "lexical_vocab.json": {
+      "sha256": "1b45e92b8c69b126c367d21b3abcd5b84ea9373f5d3613d9a01ff7f78ae0e4e0"
+    },
+    "report_values.json": {
+      "values": {
+        "mixed_groups": 61,
+        "mixed_rows": 186,
+        "mixed_by_split": {
+          "train": 141,
+          "validation": 36,
+          "test": 9
+        },
+        "ngram_eda_splits": {
+          "train": 9821,
+          "validation": 1092,
+          "test": 1087
+        },
+        "neighbors": {
+          "word2vec": [
+            [
+              "coach",
+              0.875
+            ],
+            [
+              "junior",
+              0.838
+            ],
+            [
+              "mentoring",
+              0.788
+            ],
+            [
+              "train",
+              0.74
+            ]
+          ],
+          "glove": [
+            [
+              "longtime",
+              0.766
+            ],
+            [
+              "tutor",
+              0.742
+            ],
+            [
+              "colleague",
+              0.723
+            ],
+            [
+              "friend",
+              0.723
+            ]
+          ]
+        },
+        "examples": [
+          {
+            "job": 3884832576,
+            "label": "Entry",
+            "features": {
+              "max_years_lower_bound": 5.0,
+              "years_observed": 1.0,
+              "hard_cue_near_years": 0.0,
+              "soft_cue_near_years": 1.0,
+              "mentions_high_school": 0.0,
+              "mentions_associate_degree": 0.0,
+              "mentions_bachelor": 1.0,
+              "mentions_master": 0.0,
+              "mentions_doctorate": 0.0
+            },
+            "terms": {
+              "5": [
+                1,
+                0.02637
+              ],
+              "+": [
+                1,
+                0.02336
+              ],
+              "5 +": [
+                1,
+                0.04445
+              ],
+              "experience": [
+                3,
+                0.02493
+              ],
+              "prefer": [
+                3,
+                0.05421
+              ]
+            }
+          },
+          {
+            "job": 3884440240,
+            "label": "Entry",
+            "features": {
+              "max_years_lower_bound": 5.0,
+              "years_observed": 1.0,
+              "hard_cue_near_years": 1.0,
+              "soft_cue_near_years": 1.0,
+              "mentions_high_school": 0.0,
+              "mentions_associate_degree": 0.0,
+              "mentions_bachelor": 1.0,
+              "mentions_master": 1.0,
+              "mentions_doctorate": 0.0
+            },
+            "terms": {
+              "5": [
+                1,
+                0.01517
+              ],
+              "+": [
+                3,
+                0.0282
+              ],
+              "5 +": [
+                1,
+                0.02557
+              ],
+              "experience": [
+                3,
+                0.01434
+              ],
+              "prefer": [
+                1,
+                0.01486
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "split_stats.json": {
+      "values": {
+        "counts": [
+          [
+            21714,
+            6063,
+            24888,
+            3078
+          ],
+          [
+            4653,
+            1299,
+            5333,
+            660
+          ],
+          [
+            4653,
+            1299,
+            5333,
+            660
+          ]
+        ],
+        "groups": 15040,
+        "largest": 2051,
+        "pinned_groups": 3414,
+        "pinned_rows": 50831,
+        "candidate_checks": 764,
+        "joined_near": 270,
+        "missing_employer": 240,
+        "group_counts": [
+          8146,
+          3448,
+          3446
+        ],
+        "exact_extra": 2166
+      }
+    },
+    "static_stats.json": {
+      "values": {
+        "vocabulary": 39310,
+        "external_vocab": 400000,
+        "glove_intersection": 24433,
+        "splits": {
+          "validation": {
+            "tokens": 4226853,
+            "word2vec_hits": 4124281,
+            "glove_hits": 4083406,
+            "zeros": [
+              0,
+              0
+            ]
+          },
+          "train": {
+            "tokens": 19226899,
+            "word2vec_hits": 19020169,
+            "glove_hits": 18713276,
+            "zeros": [
+              0,
+              0
+            ]
+          },
+          "test": {
+            "tokens": 4140917,
+            "word2vec_hits": 4044174,
+            "glove_hits": 4007227,
+            "zeros": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "static_vocab.json": {
+      "sha256": "1ad7a194cf9e7d3b2443c8e18a88343d4e3cd37634a9900d738295da9acccecd"
+    },
+    "window_audit.json": {
+      "values": {
+        "sample": 2000,
+        "years": 1188,
+        "head_kept": {
+          "46": 55,
+          "254": 355,
+          "510": 834
+        }
+      }
+    },
+    "split_manifest.csv": {
+      "sha256": "789b28c4404bac5a2de83e604e2a6d5ff6eaa96b1331779ab83bc68964bc305f"
+    },
+    "validation_predictions.csv": {
+      "sha256": "ec3d0e33f3ecb083f6c90ef421ec1e3d34ca1299da281f3fd3bbead7bcd170cd"
+    }
+  },
+  "week3_content": {
+    "corpus_processed.csv.gz": "6eba33fe218dfebb449e491b29dd6440444eaa3bf78155b154684c6a5de57a41",
+    "dev_sample_ids.csv": "3e26edfff215aa8efb41ce8850dff3bd639e9bd54f23247a7e89740983031a50"
+  }
+}
